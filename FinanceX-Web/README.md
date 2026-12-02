@@ -1,32 +1,58 @@
-# React + TypeScript + Vite
+# FinanceX Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The companion web application for **FinanceX**, built with **React 19**, **TypeScript**, and **Vite**, and hosted on **Firebase Hosting**.
 
-Currently, two official plugins are available:
+- **Live Demo:** [https://financex-c4110.web.app](https://financex-c4110.web.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework:** React 19
+- **Language:** TypeScript
+- **Bundler:** Vite 8
+- **Icons:** Lucide React
+- **Linter:** Oxlint (`oxlint`)
+- **Storage:** Client-side persistence via Browser `localStorage` (`financex_transactions`)
+- **Hosting:** Firebase Hosting
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Project Structure
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+FinanceX-Web/
+├── index.html
+├── package.json
+├── vite.config.ts
+├── public/
+└── src/
+    ├── App.tsx                    # Root layout, tab state & theme initialization
+    ├── components/
+    │   ├── Navigation.tsx         # Desktop sidebar / navigation wrapper
+    │   ├── BottomNav.tsx          # Mobile bottom navigation bar
+    │   ├── StatCard.tsx           # Income & expense summary card
+    │   └── TransactionCard.tsx    # Individual transaction row
+    ├── hooks/
+    │   └── useTransactions.ts     # localStorage state & CRUD hook
+    ├── models/
+    │   └── types.ts               # Transaction interfaces & categories
+    └── pages/
+        ├── Dashboard.tsx          # Balance overview & recent transactions
+        ├── TransactionsList.tsx   # Segmented filter (All/Income/Expense) & search
+        ├── AddTransaction.tsx     # Modal form for adding transactions
+        ├── Statistics.tsx         # Savings summary & expense category breakdown
+        └── Settings.tsx           # Dark mode toggle, CSV export & data reset
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+---
+
+## Available Scripts
+
+```bash
+npm install      # Install dependencies
+npm run dev      # Start Vite development server
+npm run build    # Run TypeScript build check and bundle to dist/
+npm run lint     # Run oxlint across the codebase
+npm run preview  # Preview the production dist/ build locally
+```
